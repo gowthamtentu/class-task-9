@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Register</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                radial-gradient(circle at top left, #4f46e5, transparent 35%),
+                radial-gradient(circle at bottom right, #06b6d4, transparent 30%),
+                #020617;
+        }
+
+        .login-card {
+            width: 400px;
+            padding: 35px;
+
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 28px;
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.45);
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 20px;
+
+            border-radius: 18px;
+
+            background: #eef2ff;
+            color: #4f46e5;
+
+            font-size: 28px;
+        }
+
+        .tag {
+            display: inline-block;
+
+            padding: 6px 12px;
+            margin-bottom: 12px;
+
+            border-radius: 20px;
+
+            background: #e0e7ff;
+            color: #4f46e5;
+
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #111827;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+
+            color: #334155;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 14px;
+            margin-bottom: 18px;
+
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #6366f1;
+
+            box-shadow:
+                0 0 0 4px #eef2ff;
+        }
+
+        .login-btn {
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: #4f46e5;
+            color: white;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #4338ca;
+        }
+
+        .register-text {
+            margin-top: 22px;
+
+            text-align: center;
+
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .register-btn {
+            border: none;
+            background: none;
+
+            color: #4f46e5;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+
+        /* Register Popup */
+
+        .popup {
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(2, 6, 23, 0.75);
+
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+        }
+
+        .popup-content {
+            width: 400px;
+
+            padding: 30px;
+
+            background: white;
+
+            border-radius: 24px;
+
+            position: relative;
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .close {
+            position: absolute;
+
+            top: 15px;
+            right: 18px;
+
+            border: none;
+            background: none;
+
+            font-size: 25px;
+
+            color: #64748b;
+
+            cursor: pointer;
+        }
+
+        .popup-content h2 {
+            margin-bottom: 10px;
+            color: #111827;
+        }
+
+        .popup-content p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .register-submit {
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: #10b981;
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .register-submit:hover {
+            background: #059669;
+        }
+
+        #registerMessage {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Login Page -->
+
+    <div class="login-card">
+
+        <div class="logo">🔐</div>
+
+        <span class="tag">WELCOME BACK</span>
+
+        <h1>Sign in</h1>
+
+        <p class="description">
+            Enter your details to access your account.
+        </p>
+
+        <form onsubmit="login(event)">
+
+            <label for="email">
+                Email
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button class="login-btn" type="submit">
+                Sign In →
+            </button>
+
+        </form>
+
+        <div id="message"></div>
+
+        <p class="register-text">
+            Don't have an account?
+            <button
+                class="register-btn"
+                onclick="openRegister()">
+                Register
+            </button>
+        </p>
+
+    </div>
+
+
+    <!-- Register Popup -->
+
+    <div class="popup" id="registerPopup">
+
+        <div class="popup-content">
+
+            <button
+                class="close"
+                onclick="closeRegister()">
+                ×
+            </button>
+
+            <h2>Create Account</h2>
+
+            <p>
+                Register a new account below.
+            </p>
+
+            <form onsubmit="registerUser(event)">
+
+                <label for="name">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="registerEmail">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="registerPassword">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create a password"
+                    minlength="6"
+                    required
+                >
+
+                <button
+                    class="register-submit"
+                    type="submit">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div id="registerMessage"></div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function login(event) {
+
+            event.preventDefault();
+
+            const message =
+                document.getElementById("message");
+
+            message.textContent =
+                "✓ Login successful!";
+
+            message.style.color = "#059669";
+        }
+
+
+        function openRegister() {
+
+            document.getElementById(
+                "registerPopup"
+            ).style.display = "flex";
+        }
+
+
+        function closeRegister() {
+
+            document.getElementById(
+                "registerPopup"
+            ).style.display = "none";
+        }
+
+
+        function registerUser(event) {
+
+            event.preventDefault();
+
+            const message =
+                document.getElementById(
+                    "registerMessage"
+                );
+
+            message.textContent =
+                "✓ Registration successful!";
+
+            message.style.color = "#059669";
+        }
+
+
+        window.onclick = function(event) {
+
+            const popup =
+                document.getElementById(
+                    "registerPopup"
+                );
+
+            if (event.target === popup) {
+                closeRegister();
+            }
+        };
+
+    </script>
+
+</body>
+</html>
